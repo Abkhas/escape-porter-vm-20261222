@@ -56,6 +56,23 @@ function drawPorter(ctx, s, t) {
   ctx.beginPath(); ctx.arc(52, -162, 11, 0, Math.PI * 2); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(52, -151); ctx.lineTo(52, -128); ctx.stroke();
 
+  // Coat folds + collar + scarf: cloth under strain, not a flat slab.
+  ctx.strokeStyle = 'rgba(30,8,10,0.45)'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+  for (const [fx, bend] of [[-38, -14], [-12, -6], [38, 10]]) {
+    ctx.beginPath(); ctx.moveTo(fx, -330 + breathe);
+    ctx.quadraticCurveTo(fx + bend, -240, fx + bend * 1.4, -140); ctx.stroke();
+  }
+  ctx.strokeStyle = 'rgba(255,190,120,0.28)'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(-30, -332 + breathe);
+  ctx.quadraticCurveTo(-42, -240, -48, -146); ctx.stroke();
+  ctx.fillStyle = '#e8dcc0';
+  ctx.beginPath(); ctx.moveTo(-30, -356 + breathe); ctx.lineTo(30, -356 + breathe);
+  ctx.lineTo(8, -318 + breathe); ctx.lineTo(-12, -318 + breathe); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#31424a';
+  ctx.beginPath(); ctx.moveTo(-34, -360 + breathe); ctx.lineTo(34, -360 + breathe);
+  ctx.lineTo(20, -336 + breathe); ctx.lineTo(-20, -336 + breathe); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#c9973f'; ctx.beginPath(); ctx.arc(0, -342 + breathe, 7, 0, Math.PI * 2); ctx.fill();
+
   // Arms hauling the rope up toward the pulley (or raised, escaped).
   ctx.strokeStyle = '#6e262c'; ctx.lineWidth = 27;
   if (escaped) {
@@ -67,40 +84,97 @@ function drawPorter(ctx, s, t) {
     ctx.strokeStyle = '#8c343a'; ctx.lineWidth = 24;
     ctx.beginPath(); ctx.moveTo(44, -306 + breathe); ctx.lineTo(112, -296 - pull); ctx.stroke();
   }
+  // Haul motion arcs trailing the raised hand.
+  if (!escaped) {
+    ctx.strokeStyle = 'rgba(255,220,160,0.35)'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+    for (let i = 0; i < 3; i++) {
+      ctx.beginPath();
+      ctx.arc(96, -372, 44 + i * 17, -0.5 - i * 0.12, 0.55 - i * 0.1);
+      ctx.stroke();
+    }
+  }
   // Hands.
   ctx.fillStyle = '#d9a075';
   const hands = escaped ? [[-104, -428], [112, -420]]
     : [[128, -404 + Math.sin(t * 2.2) * 9], [112, -296 - Math.sin(t * 2.2) * 9]];
   for (const [hx, hy] of hands) {
     ctx.beginPath(); ctx.arc(hx, hy, 15, 0, Math.PI * 2); ctx.fill();
+    // Fingers wrapped round the rope + brass cuff stripe.
+    ctx.strokeStyle = 'rgba(120,60,30,0.65)'; ctx.lineWidth = 3.5;
+    for (let f = -1; f <= 1; f++) {
+      ctx.beginPath(); ctx.arc(hx + f * 8, hy - 4, 7, Math.PI * 0.15, Math.PI * 0.95); ctx.stroke();
+    }
+  }
+  if (!escaped) {
+    ctx.strokeStyle = '#e8b45a'; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(104, -388 + Math.sin(t * 2.2) * 9);
+    ctx.lineTo(122, -374 + Math.sin(t * 2.2) * 9); ctx.stroke();
   }
 
-  // Head: cap, moustache, eyes on the cage. Unease, not cartoon.
-  const hy = -398 + breathe;
+  // Head: big, acting — eyes up at the pulley, brows raised, teeth
+  // gritted under the moustache, sweat flying off the strain.
+  const hy = -404 + breathe;
+  // Neck + jaw shadow.
+  ctx.fillStyle = '#c98a5c'; ctx.fillRect(-14, hy + 30, 34, 34);
+  const skin = ctx.createLinearGradient(-40, hy - 40, 48, hy + 44);
+  skin.addColorStop(0, '#e8b183'); skin.addColorStop(0.65, '#d9a075'); skin.addColorStop(1, '#b97a4e');
+  ctx.fillStyle = skin;
+  ctx.beginPath(); ctx.ellipse(4, hy, 41, 45, 0, 0, Math.PI * 2); ctx.fill();
+  // Nose in near-profile, pointing up-right toward the cage.
   ctx.fillStyle = '#d9a075';
-  ctx.beginPath(); ctx.arc(4, hy, 35, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = 'rgba(120,60,30,0.35)';
-  ctx.beginPath(); ctx.arc(22, hy + 10, 30, 0.2, 1.7); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(34, hy - 8); ctx.lineTo(54, hy + 10); ctx.lineTo(36, hy + 18);
+  ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(120,60,30,0.5)'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(36, hy + 18); ctx.quadraticCurveTo(46, hy + 20, 50, hy + 14); ctx.stroke();
+  // Ear + cheek shading + stubble jaw.
+  ctx.fillStyle = '#c98a5c';
+  ctx.beginPath(); ctx.arc(-34, hy + 6, 11, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(150,80,40,0.30)';
+  ctx.beginPath(); ctx.ellipse(24, hy + 16, 17, 12, 0.4, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(74,52,35,0.35)';
+  ctx.beginPath(); ctx.ellipse(10, hy + 38, 30, 13, 0, 0, Math.PI); ctx.fill();
+  // Cap with brass badge, tilted back by the haul.
   ctx.fillStyle = '#3d1a1e';
-  ctx.beginPath(); ctx.ellipse(2, hy - 30, 46, 20, 0, Math.PI, 0); ctx.fill();
-  rr(ctx, -46, hy - 34, 96, 12, 6); ctx.fill();
-  ctx.fillStyle = '#e8b45a'; rr(ctx, -14, hy - 50, 30, 10, 4); ctx.fill();
-  ctx.fillStyle = '#d9a075';
-  ctx.beginPath(); ctx.arc(-32, hy + 4, 9, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#c9973f';
-  ctx.beginPath(); ctx.ellipse(2, hy + 42, 34, 13, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillRect(18, hy + 44, 16, 44);
-  ctx.fillStyle = '#241a14';
-  ctx.beginPath(); ctx.arc(20, hy - 2, 4.5, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = '#241a14'; ctx.lineWidth = 5; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(8, hy - 14); ctx.lineTo(30, hy - 10); ctx.stroke();
-  // Moustache.
-  ctx.strokeStyle = '#4a3423'; ctx.lineWidth = 9;
-  ctx.beginPath(); ctx.moveTo(6, hy + 20); ctx.quadraticCurveTo(28, hy + 28, 40, hy + 18); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(6, hy + 20); ctx.quadraticCurveTo(-12, hy + 27, -22, hy + 17); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(-2, hy - 34, 50, 24, -0.10, Math.PI, 0); ctx.fill();
+  ctx.save(); ctx.translate(0, hy - 38); ctx.rotate(-0.10);
+  rr(ctx, -52, -4, 108, 13, 6); ctx.fill();
+  ctx.fillStyle = '#e8b45a'; rr(ctx, -16, -22, 34, 12, 4); ctx.fill();
+  ctx.fillStyle = '#3d1a1e'; ctx.beginPath(); ctx.arc(1, -16, 4, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+  // Eyes wide, pupils up-right on the pulley; worried raised brows.
+  for (const ex of [8, 30]) {
+    ctx.fillStyle = '#fff6e6';
+    ctx.beginPath(); ctx.ellipse(ex, hy - 6, 8.5, 10, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#241a14';
+    ctx.beginPath(); ctx.arc(ex + 3.5, hy - 11, 4.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.arc(ex + 5, hy - 13, 1.5, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.strokeStyle = '#4a3423'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(-2, hy - 24); ctx.quadraticCurveTo(10, hy - 31, 20, hy - 25); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(24, hy - 26); ctx.quadraticCurveTo(34, hy - 32, 42, hy - 26); ctx.stroke();
+  // Gritted teeth under a big moustache.
+  ctx.fillStyle = '#fff6e6'; rr(ctx, 2, hy + 30, 34, 11, 4); ctx.fill();
+  ctx.strokeStyle = 'rgba(90,60,40,0.7)'; ctx.lineWidth = 2;
+  for (let i = 1; i < 4; i++) {
+    ctx.beginPath(); ctx.moveTo(2 + i * 8.5, hy + 30); ctx.lineTo(2 + i * 8.5, hy + 41); ctx.stroke();
+  }
+  ctx.strokeStyle = '#4a3423'; ctx.lineWidth = 11;
+  ctx.beginPath(); ctx.moveTo(16, hy + 24); ctx.quadraticCurveTo(38, hy + 34, 52, hy + 20); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(16, hy + 24); ctx.quadraticCurveTo(-6, hy + 33, -24, hy + 20); ctx.stroke();
+  // Sweat drops flung off by the strain (animated, visible in stills).
+  if (!escaped && !fallen) {
+    ctx.fillStyle = 'rgba(215,240,250,0.95)';
+    for (let i = 0; i < 4; i++) {
+      const ph = (t * 0.9 + i * 0.27) % 1;
+      const sx = -40 - ph * 40, sy = hy - 34 + ph * ph * 58;
+      ctx.beginPath(); ctx.ellipse(sx, sy, 4.6, 7.2, 0.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(120,180,200,0.8)'; ctx.lineWidth = 1.6; ctx.stroke();
+    }
+  }
 
   ctx.restore();
 
   // Name plate on the coat pocket: who you are, readable at sheet size.
-  if (!escaped) txt(ctx, 'BRAM · 62 KG', x - 6, feetY - 252 + breathe, 15, '#f3d9a4', 'center', 800, 'Arial, sans-serif');
+  if (!escaped) txt(ctx, 'BRAM · 62 KG', x - 44, feetY - 238 + breathe, 15, '#f3d9a4', 'center', 800, 'Arial, sans-serif');
 }

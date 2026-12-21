@@ -23,6 +23,9 @@ function drawCage(ctx, s, t) {
   }
 
   shadow(ctx, x + w / 2, 550, w + 40, 0.45);
+  // Sway ghost: where the cage was a beat ago — motion proof in a still.
+  ctx.strokeStyle = 'rgba(190,220,215,0.20)'; ctx.lineWidth = 4;
+  rr(ctx, x - sway * 2.4 - 7, top + 4, w, CAGE_RECT.h, 8); ctx.stroke();
   ctx.save();
   ctx.translate(sway, 0);
 
@@ -63,6 +66,17 @@ function drawCage(ctx, s, t) {
     }
     ctx.strokeStyle = '#3a2817'; ctx.lineWidth = 7;
     ctx.strokeRect(cx + 6, cy + 6, cw - 12, ch - 12);
+    // Wood grain + corner nails.
+    ctx.strokeStyle = 'rgba(58,40,23,0.45)'; ctx.lineWidth = 2;
+    for (let g = 0; g < 9; g++) {
+      const gy = cy + 16 + g * 21;
+      ctx.beginPath(); ctx.moveTo(cx + 12, gy);
+      ctx.quadraticCurveTo(cx + cw / 2, gy + ((g % 3) - 1) * 5, cx + cw - 12, gy); ctx.stroke();
+    }
+    ctx.fillStyle = '#2c1e14';
+    for (const [nx, ny] of [[14,14],[cw-14,14],[14,ch-14],[cw-14,ch-14],[14,ch/2],[cw-14,ch/2]]) {
+      ctx.beginPath(); ctx.arc(cx + nx, cy + ny, 4, 0, Math.PI * 2); ctx.fill();
+    }
     txt(ctx, `${CRATE_KG} KG`, x + w / 2, cy + 66, 54, '#fff3d6', 'center', 900, 'Arial, sans-serif');
     txt(ctx, 'FRAGILE — DO NOT DROP', x + w / 2, cy + 112, 15, '#f3d9a4', 'center', 900, 'Arial, sans-serif');
   } else {

@@ -55,7 +55,7 @@ function drawDecisionStrip(ctx, s, t) {
   const items = inventory(s);
   ctx.fillStyle = 'rgba(10,16,18,0.82)';
   rr(ctx, 24, 528, 976, 26, 8); ctx.fill();
-  txt(ctx, `INVENTORY · ${items.join('  ·  ')}`, 512, 542, 14, '#f3d9a4', 'center', 800, 'Arial, sans-serif');
+  txt(ctx, `INVENTORY · ${items.join('  ·  ')}`, 512, 542, 15, '#f3d9a4', 'center', 800, 'Arial, sans-serif');
 
   const labels = buttonLabels(s);
   BUTTONS.forEach((b, i) => {
@@ -66,7 +66,7 @@ function drawDecisionStrip(ctx, s, t) {
     ctx.strokeStyle = hot ? '#e8b45a' : 'rgba(201,151,63,0.65)';
     ctx.lineWidth = hot ? 3.5 : 2.5;
     rr(ctx, b.x, b.y, b.w, b.h, 12); ctx.stroke();
-    txt(ctx, main, b.x + b.w / 2, b.y + 22, main.length > 22 ? 16 : 19, '#fff3d6', 'center', 900, 'Arial, sans-serif');
-    txt(ctx, sub, b.x + b.w / 2, b.y + 45, 14, hot ? '#ffd9a0' : '#b9c4bd', 'center', 700, 'Arial, sans-serif');
+    txt(ctx, main, b.x + b.w / 2, b.y + 22, main.length > 22 ? 17 : 20, '#fff3d6', 'center', 900, 'Arial, sans-serif');
+    txt(ctx, sub, b.x + b.w / 2, b.y + 46, 15, hot ? '#ffd9a0' : '#b9c4bd', 'center', 700, 'Arial, sans-serif');
   });
 }
