@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!-- index.html — THE PORTER'S SHAFT. SPDX-License-Identifier: MIT -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Porter's Shaft — the last lock is your own weight</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <canvas id="game" width="1024" height="640"
+    aria-label="Escape room: Bram the porter must balance a dumbwaiter cage to escape a bricked-up luggage shaft"></canvas>
+  <p class="how">Click the tags, plates and cards — or keys: digits, <b>T</b> test pull,
+  <b>Enter</b> commit pull, <b>L</b> look, <b>D</b> drop the trunk, <b>R</b> restart.
+  Looking and listening are free. A wrong committed pull snaps a rope strand.</p>
+</main>
+<script src="game-state.js"></script>
+<script src="shaft-room.js"></script>
+<script src="porter-actor.js"></script>
+<script src="luggage-tags.js"></script>
+<script src="dumbwaiter-cage.js"></script>
+<script src="weight-dial.js"></script>
+<script src="rope-strands.js"></script>
+<script src="decision-strip.js"></script>
+<script src="stall-hints.js"></script>
+<script src="sound-cues.js"></script>
+<script src="input-and-loop.js"></script>
+</body>
+</html>

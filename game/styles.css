@@ -1,0 +1,15 @@
+/* styles.css — page shell for THE PORTER'S SHAFT. SPDX-License-Identifier: MIT */
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; display: grid; place-items: center;
+  background: #0c1416; color: #d8e2da;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+main { width: min(1024px, 100vw); }
+canvas {
+  display: block; width: 100%; height: auto; cursor: pointer;
+  border: 2px solid rgba(201, 151, 63, 0.55); border-radius: 10px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+}
+.how { text-align: center; font-size: 15px; line-height: 1.5; padding: 10px 18px 18px; margin: 0; }
+.how b { color: #e8b45a; }
